@@ -1,0 +1,259 @@
+
+============================================================
+Page 1
+============================================================
+AN6007 ADVANCE PROGRAMMING
+Nov 2025 – Feb 2026
+INDIVIDUAL Practical Assignment (20%)
+INDIVIDUAL Presentation (10%)
+Target Due: 04 Jan 2026 (Sunday) 23:59
+Submission instructions:
+1. This assignment must be done in python .py files only. You are allowed to use generative AI to assist
+you in completing the project but not to start any part of the project. This means that the generative AI is solely
+used to debug or improve your coding.
+2. You should zip all the following and submit the zip file containing:
+i) a presentation link in the presentation.txt file containing the link and access password if
+applicable.
+ii) a Learning Provenance Journal (word document), a sample “Learning Provenance Journal -
+Sample.docx” is provided for your reference. In the appendix section, you are also required to include:
+- the simulations/test cases you have done to validate your functions
+- the results of the time complexity analysis
+- discussions on algorithms complexity analysis
+iv) all python .py files containing all algorithms, including how generate your time complexity
+analysis and the relevant testing.
+v) a python file name complete.py that import all chosen algorithms and perform the entire task (i)
+vi) a python file name query.py that perform the entire task (ii)
+vii) any other supporting files including the simulation programs and loadData.py
+via the NTU-learn blackboard site in the Seminar Site Assignment folder.
+Please ensure that you include your name and admin number in all you .py file(s). You must keep a copy of the
+final version of your submission and be prepared to provide it on request.
+The University treats plagiarism, collusion, theft of other students’ work and other forms of dishonesty in
+assessment seriously. Students shared out their answers or copied answers from others shall receive a zero
+score. Using AI generated codes without explanation or justification will also be penalized.
+Graded result will not be published, only qualitative feedback (if any) will be provided in class after that.
+As this is a graded assignment, all debugging shall be done by student himself/herself.
+PENALTY FOR LATE SUBMISSION
+A penalty of 10 marks per day will be applied on the total course marks obtained. No assignments will be
+accepted on and after 5th day of due date; participants will get “0” marks for this component.
+1
+[OFFICIAL]
+
+============================================================
+Page 2
+============================================================
+Practical Assignment background knowledge.
+As announced in Budget 2025, all Singaporean households will receive an additional $800 in
+CDC Vouchers to help with daily expenses. The vouchers are distributed in two tranches —
+$500 in May 2025 and $300 in January 2026.
+This is in addition to the $300 CDC Vouchers given on 3 January 2025. Therefore, all
+Singaporean households will receive a total of $800 CDC Vouchers in 2025.
+The process for claiming and spending the vouchers remains the same. Only one household
+member with a Singpass account needs to claim the vouchers on behalf of the entire
+household. Visit go.gov.sg/cdcv, select CDC Vouchers Scheme 2025 (May), and login with
+Singpass to claim the vouchers.
+Both the CDC Vouchers 2025 (January) and CDC Vouchers 2025 (May) are valid till 31
+December 2025.
+To learn more details, you may get started here.
+RedeemSG is a government-backed digital voucher system that facilitates the creation,
+distribution, and redemption of vouchers for various public schemes, including the CDC
+Vouchers Scheme.
+RedeemSG is a trusted platform developed for Singapore government agencies, ensuring
+security and reliability.
+It supports both digital and paper voucher redemption, catering to users with varying levels
+of digital literacy.
+Its architecture allows for customized campaigns, making it suitable for schemes like CDC
+Vouchers, SG60 Vouchers, and more.
+2
+[OFFICIAL]
+
+============================================================
+Page 3
+============================================================
+One of the new initiatives that they are planning is to publish on the web site visualisation
+similar to Singapore Department of Statistics | Infographic - Household Expenditure Survey
+2023 - Income vs Expenditure and Impact of Government Transfers after National day in
+2026 :
+You are engaged by RedeemSG as intern to set up the preparation stage for the initiative.
+The IT department has agreed to provide 26 text files daily to support this initiative:
+1. Bankcode.csv
+2. Merchant.csv
+3. Redemptions.csv (total 24 files with RedeemYYYYMMDDhh.csv as the file name)
+Meta data and Sample of Bankcode.csv
+Bank_Code : Unique code assigned to each bank (used in GIRO/FAST systems)
+Bank_Name : Full name of the bank
+Branch_Code: Code for the specific branch (used for account activation)
+Branch_Name: Name of the branch
+SWIFT_Code: International identifier for wire transfers
+Remarks: Notes on transaction support (e.g., FAST/GIRO enabled)
+Bank_Code,Bank_Name,Branch_Code,Branch_Name,SWIFT_Code,Remarks
+7171,DBS Bank Ltd,001,Main Branch,DBSSSGSG,FAST/GIRO Enabled
+7339,OCBC Bank,501,Tampines Branch,OCBCSGSG,FAST/GIRO Enabled
+7761,UOB Bank,001,Raffles Place,UOVBSGSG,FAST/GIRO Enabled
+7091,Maybank Singapore,001,Main Branch,MBBESGSG,FAST/GIRO Enabled
+7302,Standard Chartered Bank,001,Main Branch,SCBLSGSG,FAST/GIRO Enabled
+7375,HSBC Singapore,146,Orchard Branch,HSBCSGSG,FAST/GIRO Enabled
+7171,POSB Bank,081,Toa Payoh Branch,DBSSSGSG,FAST/GIRO Enabled
+9465,Citibank Singapore,001,Main Branch,CITISGSG,FAST/GIRO Enabled
+7083,RHB Bank Berhad,001,Main Branch,RHBBSGSG,FAST/GIRO Enabled
+7012,Bank of China Singapore,001,Main Branch,BKCHSGSG,FAST/GIRO Enabled
+3
+[OFFICIAL]
+
+============================================================
+Page 4
+============================================================
+Meta data and Sample of Merchant.csv
+Merchant_ID : Unique identifier for the merchant
+Merchant_Name: Name of the merchant
+UEN: Unique transaction reference
+Bank_Name : Full name of the bank
+Bank_Code : Unique code assigned to each bank (used in GIRO/FAST systems)
+Branch_Code: Code for the specific branch (used for account activation)
+Account_Number : Bank account number for reimbursement
+Account_Holder_Name: Registered name of the account holder
+Registration_Date : Date the merchant registered with CDC
+Status: Current status (e.g., Active, Pending, Suspended)
+Merchant_ID,Merchant_Name,UEN,Bank_Name,Bank_Code,Branch_Code,Account_Number,Account_Holder_Name,Registrat
+ion_Date,Status
+M001,ABC Minimart,201234567A,DBS Bank Ltd,7171,001, 123-456-789,ABC Minimart Pte Ltd,2025-10-01,Active
+M002,XYZ Bakery,201234568B, DBS Bank Ltd,7171,001, 987-654-321,XYZ Bakery LLP,2025-10-01,Active
+M003,Happy Mart,201234569C, DBS Bank Ltd,7171,001, 456-789-123,Happy Mart Pte Ltd,2025-10-02,Active
+M004,Sunshine Grocers,201234570D,Maybank Singapore,7091,001,4567890123,Sunshine Grocers Pte Ltd,2025-10-02,Active
+M005,Green Leaf Cafe,201234571E,Standard Chartered,7302,001,5678901234,Green Leaf Cafe LLP,2025-10-03,Active
+...
+M050,Fresh Picks Market,201234616Z,HSBC Singapore,7375,146,9876543210,Fresh Picks Market Pte Ltd,2025-10-31,Active
+The following are examples of the phone application of 2 households with $85 dollars balance and $40 dollars
+balance respectively :
+4
+[OFFICIAL]
+
+============================================================
+Page 5
+============================================================
+Meta data and Sample of Redemptions.csv
+This file contains the vouchers being used every hour in a csv file with naming RedeemYYYYMMDDHH.csv:
+Transaction_ID : Unique transaction reference
+Household_ID: Unique identifier for the CDC voucher household
+Merchant_ID: Unique merchant identifier
+Transaction_Date_Time: Date/time in YYYYMMDDhhmmss of voucher redemption
+Voucher_Code: Code of the redeemed voucher (voucher code will not be unique by itself unless
+concatenate with Household_ID)
+Denomination_Used: Specific voucher denomination used (for non supermarket vendor is $2, $5, $10)
+Amount_Redeemed: Total amount redeemed in the transaction
+Payment_Status: Status of reimbursement (e.g., Completed, Pending)
+Remarks: Notes (e.g., “Final denomination used” for the last voucher used within same transaction,
+otherwise serialise starting with 1,2,3 …)
+Transaction_ID,Household_ID,Merchant_ID,Transaction_Date_Time,Voucher_Code,Denomination_Used,Amount_Redeemed,
+Payment_Status,Remarks
+TX1001,H52298800781,M001,2025-11-02-081532,V0000001,$2.00,$6.00,Completed,1
+TX1001,H52298800781,M001,2025-11-02-081533,V0000002,$2.00,$6.00,Completed,2
+TX1001,H52298800781,M001,2025-11-02-081540,V0000003,$2.00,$6.00,Completed,Final denomination used
+TX1002,H43300200219,M002,2025-11-02-095533,V0000022,$5.00,$5.00,Completed,Final denomination used
+TX1003,H42801000000,M003,2025-11-02-095953,V0000030,$10.00,$10.00,Completed,Final denomination used
+TX1004,H57951400202,M004,2025-11-02-121533,V0000004,$2.00,$8.00,Completed,1
+TX1004,H57951400202,M004,2025-11-02-141018,V0000005,$2.00,$8.00,Completed,2
+TX1004,H57951400202,M004,2025-11-02-151520,V0000006,$2.00,$8.00,Completed,3
+TX1004,H57951400202,M004,2025-11-02-235512,V0000007,$2.00,$8.00,Completed,Final denomination used
+TX1005,H09004006377,M005,2025-11-02-235907,V0000005,$5.00,$5.00,Completed,Final denomination used
+TX1006,H09004006377,M001,2025-11-02-235908,V0000004,$2.00,$2.00,Completed,Final denomination used
+TX1007, H57951400202,M005,2025-11-02-235927,V0000008,$2.00,$2.00,Completed,Final denomination used
+5
+[OFFICIAL]
+
+============================================================
+Page 6
+============================================================
+Main tasks for this assignment:
+i. Reimbursement to merchant
+a. A python backend program (.py file only) will be activated to prepare reimbursement
+files to the bank for merchants based on the RedemptionsYYYYMMDDhh.csv,
+merchant.csv and bank.csv.
+b. You are required to generate the Reimbursement.CSV files, one for every bank you need
+to inform for the reimbursement to the merchants after every execution of program in
+(a). Please note that the data of reimbursement may not be the same day as the
+transaction date. Each reimbursement csv will be named as
+[SWIFT_Code]_YYYYMMDD_99, where YYYYMMDD is the date of reimbursement and 99
+is the number of time transferred in the same day to the same bank.
+Hence, for the Sample Reimbursement CSV Format to be generated for the above case could
+be
+DBSSSGSG_20251103_01,csv
+Merchant_ID,Merchant_Name,Reimburse_ID,
+Reimburse_Date,Transaction_Date,Amount_Reimbursed,Bank_Account,Remarks
+M001,ABC Minimart,TX123456, 2025-11-03, 2025-11-02, $8.00,123-456-789,CDC Voucher
+M002,XYZ Bakery,TX123457, 2025-11-03, 2025-11-02,$5.00,987-654-321,CDC Voucher
+M003,Happy Mart,TX123458, 2025-11-03, 2025-11-02,$10.00,456-789-123,CDC Voucher
+MBBESGSG_20251103_01,csv
+Merchant_ID,Merchant_Name,Reimburse_ID,
+Reimburse_Date,Transaction_Date,Amount_Reimbursed,Bank_Account,Remarks
+M004, Sunshine Grocers,TX123459, 2025-11-03, 2025-11-02,$8.00, 4567890123,CDC
+Voucher
+SCBLSGSG _20251103_01,csv
+Merchant_ID,Merchant_Name,Reimburse_ID,
+Reimburse_Date,Transaction_Date,Amount_Reimbursed,Bank_Account,Remarks
+M005, Green Leaf Cafe,,TX123460, 2025-11-03, 2025-11-02,$7.00, 5678901234,CDC Voucher
+The csv format is :
+Merchant_ID: Unique identifier for the merchant
+Merchant_Name: Name of the merchant
+Reimburse_ID: Unique transaction reference
+Reimburse_Date: Date of Reimbursement
+Transaction_Date: Date of voucher redemption
+Amount_Reimbursed: Amount to be reimbursed to the merchant
+Bank_Account: Merchant’s bank account number or identifier
+Remarks: Notes or scheme name (e.g., CDC Voucher)
+ii. Write a simple command line interface program in .py (NOT streamlit) to perform audit
+checks should any merchant raised queries on reimbursement collected not tally with the
+vouchers redeemed on a certain day. You may add in any additional dataset or function that
+will incur O(1) complexity to help speed up this enquiry process.
+6
+[OFFICIAL]
+
+============================================================
+Page 7
+============================================================
+Specific Requirements/constraints:
+i. Use divide and conquer techniques to fulfill the requirements.
+For every sub problem in task (i), code at least 2 algorithms as functions, perform a Time Complexity
+analysis to pick the most efficient algorithm. If you have chosen to use dataframe in pandas to solve
+the sub problem, ensure that the other algorithm should not use dataframe again for the same sub
+problem.
+Combine all the chosen algorithms to form the final solution and the delivery for this section will be
+complete.py and all the imports.
+Please note that while performing Time Complexity analysis, you are required to exclude the
+input/output from/to files, you will focus on all in-memory computations only. Hence you are
+provided with the loadData.py to be used as a inputs and excluded in your analysis.
+You are required to simulate the datasets as providing specific data files is not a practical practise in
+industry.
+ii. The program allow user to enter the merchant ID and transaction date.
+This program should retrieve Redemptions.csv of the day.
+Then it tallies with the relevant Reimbursement csv files.
+You should allow the audit report to be shown on the terminal and able to download as csv files for
+further investigation.
+The delivery for this section will be query.py
+iii. You are required and allowed to modify the given file loadData_starter.py to loadData.py to
+include any data cleaning after loading the .csv files and convert the dataframe to any data
+structure required for fair complexity analysis.
+iv. You are required to prepare simulations to prepare data to test on the algorithms you have
+designed.
+7
+[OFFICIAL]
+
+============================================================
+Page 8
+============================================================
+Presentation Guides/Constraints:
+- explain how you apply divide and conquer method to this problem, what are the algorithms you have
+proposed
+- illustrate how you perform Time complexity analysis.
+- discuss how the final selection of algorithm(s) is done
+- demo the execution of final.py and show case the dataset required is generated.
+- demo how you perform the audit query.
+- Outline any modifications on task (i) to speed up task (ii) query.
+Include your learning experience and journey.
+If you have used generative AI to assist in completing this assignment, you are required to include why is there
+a need of use and how have you improved after the use.
+The duration of the video should be no more than 4 mins. You are advised to adhere to the time limit strictly.
+You are required to show your face in the presentation video, and you are advised NOT to read out from scripts
+while presenting. You may do your presentation with or without PowerPoint slides.
+Marking Guide : please refer to course outline.
+8
+[OFFICIAL]

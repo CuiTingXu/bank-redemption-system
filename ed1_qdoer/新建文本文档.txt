@@ -1,0 +1,16 @@
+Please submit your assignment as a zip in this same folder before 04 Jan 2026 (Sunday) 23:59 
+Please note that only BankCode.csv is uploaded for downloaded as it is a stable .csv files.
+The rest of the .csv, although promised to be given by IT department as in the assignment specifications, it will only be provided upon 'life' or 'system testing/trail runs'. Hence you are required to prepare simulation programs (to be submitted) to generate test data.
+FAQs  :
+May I check whether it is acceptable to use AI to generate complete simulated datasets for Merchant.csv and Redemptions.csv, provided that the data strictly follows the specified formats and requirements?
+Yes you are able to use AI to generate the simulated sets. But do remember what I always said, AI may lead you into a wrong direction so beware and use AI tool wisely and correctly.
+My question is: After conducting time complexity analysis for each sub-problem, should complete.py:
+Option A: Programmatically select and use the best-performing algorithm from each comparison (i.e., the program itself determines which algorithm to use based on performance metrics)?
+OR
+Option B: Simply hardcode the best algorithm from each sub-problem directly into complete.py after we’ve completed our analysis?
+In the real live environment we are supposed to produce results in the most effective manner so it is not logical to ask the program to run all ways and then rerun the most effective.
+in Task (i)(a) and (b), it is mentioned that “a python backend program will be activated to prepare reimbursement files to the bank for merchants” and that we need to “inform for the reimbursement to the merchants after every execution of program (a)”.
+May I clarify whether this means we are also required to generate and provide a CSV file (or any other form of notification) directly for merchants, or whether it is sufficient to generate only the reimbursement CSV files for each bank (one [SWIFT_Code]_YYYYMMDD_99.csv per bank)?
+Generate only the reimbursement CSV files for each bank  is the official requirements.
+Secondly, regarding the statement “Please note that the data of reimbursement may not be the same day as the transaction date”, I would like to confirm its intended meaning. Does this imply that reimbursements are assumed to occur on a fixed day after the transaction date (for example, transaction date + 1 day)? Or does it mean that the reimbursement date is not fixed and should be treated as an independent input (e.g., manually specified or configured separately from the transaction date)?
+As explained in class, with examples given in class:  So, if the program is run twice a day, once at 12 noon and 10 pm. Then the 12-noon run will process all transactions from previous day 10 pm to 11 am. Then the 10 pm run will process from 12 noon to 9pm
